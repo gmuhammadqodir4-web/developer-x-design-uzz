@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const translations = {
   uz: {
@@ -42,12 +42,12 @@ const translations = {
     orderTitle: <>Keyingi g‘oyangizni <span>muhokama qilaylik.</span></>,
     orderIntro: 'Formani to‘ldiring — buyurtma xabari Telegram orqali yuborishga tayyorlanadi.',
     name: 'Ismingiz',
-    username: 'Telegram username',
+    phone: 'Telefon raqami',
     service: 'Qanday xizmat kerak?',
     budget: 'Taxminiy budjet',
     details: 'Loyiha haqida qisqacha',
     namePlaceholder: 'Ismingizni kiriting',
-    usernamePlaceholder: '@username',
+    phonePlaceholder: '+998 90 123 45 67',
     detailsPlaceholder: 'G‘oyangiz, talablaringiz va muhim tafsilotlar...',
     chooseService: 'Xizmatni tanlang',
     budgetOptions: ['Kelishiladi', '100 000 – 300 000 so‘m', '300 000 – 700 000 so‘m', '$50 – $100', '$100 – $300', '$300+'],
@@ -133,12 +133,12 @@ const translations = {
     orderTitle: <>Обсудим вашу <span>следующую идею.</span></>,
     orderIntro: 'Заполните форму — заказ будет подготовлен для отправки через Telegram.',
     name: 'Ваше имя',
-    username: 'Имя пользователя Telegram',
+    phone: 'Номер телефона',
     service: 'Какая услуга нужна?',
     budget: 'Примерный бюджет',
     details: 'Кратко о проекте',
     namePlaceholder: 'Введите ваше имя',
-    usernamePlaceholder: '@username',
+    phonePlaceholder: '+998 90 123 45 67',
     detailsPlaceholder: 'Ваша идея, требования и важные детали...',
     chooseService: 'Выберите услугу',
     budgetOptions: ['Договорная', '100 000 – 300 000 сум', '300 000 – 700 000 сум', '$50 – $100', '$100 – $300', '$300+'],
@@ -204,12 +204,12 @@ const translations = {
     orderTitle: <>Let’s talk about your <span>next big idea.</span></>,
     orderIntro: 'Fill in the form and your request will be prepared to send through Telegram.',
     name: 'Your name',
-    username: 'Telegram username',
+    phone: 'Phone number',
     service: 'What service do you need?',
     budget: 'Estimated budget',
     details: 'A little about your project',
     namePlaceholder: 'Enter your name',
-    usernamePlaceholder: '@username',
+    phonePlaceholder: '+998 90 123 45 67',
     detailsPlaceholder: 'Your idea, requirements, and important details...',
     chooseService: 'Choose a service',
     budgetOptions: ['To be discussed', '100,000 – 300,000 UZS', '300,000 – 700,000 UZS', '$50 – $100', '$100 – $300', '$300+'],
@@ -281,12 +281,10 @@ function App() {
   function submitOrder(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    let username = String(formData.get('username')).trim();
-    if (username && !username.startsWith('@')) username = `@${username}`;
     const message = `${copy.newOrder}
 
 👤 ${copy.name}: ${String(formData.get('name')).trim()}
-📱 Telegram: ${username}
+📱 ${copy.phone}: ${String(formData.get('phone')).trim()}
 🛠 ${copy.service}: ${formData.get('service')}
 💰 ${copy.budget}: ${formData.get('budget')}
 
@@ -423,7 +421,7 @@ ${String(formData.get('details')).trim()}`;
             <form className="order-form" onSubmit={submitOrder}>
               <div className="form-row">
                 <label>{copy.name}<input name="name" type="text" placeholder={copy.namePlaceholder} autoComplete="name" required /></label>
-                <label>{copy.username}<input name="username" type="text" placeholder={copy.usernamePlaceholder} required /></label>
+                <label>{copy.phone}<input name="phone" type="tel" inputMode="tel" placeholder={copy.phonePlaceholder} autoComplete="tel" required /></label>
               </div>
               <label>{copy.service}
                 <select name="service" defaultValue="" required>
